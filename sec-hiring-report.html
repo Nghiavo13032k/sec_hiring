@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEC HIRING REPORT</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Shared data module (also used by data-manager.html to build data.json) -->
+    <script src="shared-data.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { dark: { 900: '#0F172A', 800: '#1E293B', 700: '#334155' } } } }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0B0F19; color: #F8FAFC; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+        .glass-card:hover { border-color: rgba(255, 255, 255, 0.15); }
+        .region-btn { transition: all 0.2s ease; }
+        .region-btn.active { background-color: #E11D48; color: #FFFFFF; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3); }
+        .nav-btn { transition: all 0.2s ease; }
+        .nav-btn.active { background-color: rgba(225, 29, 72, 0.1); color: #FB7185; border-color: rgba(225, 29, 72, 0.2); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        #sync-toast { transition: opacity 0.3s ease; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-200">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 glass-card border-r border-slate-800 flex flex-col justify-between hidden md:flex z-20">
+        <div>
+            <div class="p-6 flex items-center justify-center border-b border-slate-800/80">
+                <img src="Logo.HC.png" alt="Logo.HC" class="max-h-12 w-auto object-contain" onerror="this.onerror=null; this.src='Logo.HC.jpg';">
+            </div>
+            <nav class="p-4 space-y-1" id="sidebar-nav">
+                <button onclick="switchView('overview')" id="nav-overview" class="nav-btn active flex items-center gap-3 w-full px-4 py-3 text-sm font-medium rounded-xl border border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+                </button>
+                <button onclick="switchView('pipeline')" id="nav-pipeline" class="nav-btn flex items-center gap-3 w-full px-4 py-3 text-sm font-medium rounded-xl border border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <i data-lucide="git-pull-request" class="w-4 h-4"></i> Hiring Pipeline
+                </button>
+                <button onclick="switchView('turnover')" id="nav-turnover" class="nav-btn flex items-center gap-3 w-full px-4 py-3 text-sm font-medium rounded-xl border border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <i data-lucide="trending-down" class="w-4 h-4"></i> Turnover Analytics
+                </button>
+                <button onclick="switchView('resignations')" id="nav-resignations" class="nav-btn flex items-center gap-3 w-full px-4 py-3 text-sm font-medium rounded-xl border border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <i data-lucide="users-minus" class="w-4 h-4"></i> DM Resignations
+                </button>
+            </nav>
+        </div>
+        <div class="p-4 text-[10px] text-slate-500 border-t border-slate-800/80" id="data-source-tag">
+            Data source: Default sample
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col h-full overflow-y-auto">
+
+        <header class="sticky top-0 z-30 glass-card border-b border-slate-800 px-8 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20" id="current-view-tag">OVERVIEW</span>
+                    <h2 class="text-xl font-bold text-white tracking-tight" id="header-title">SEC HIRING | NATIONWIDE</h2>
+                </div>
+                <p class="text-xs text-slate-400 mt-1" id="header-period">Aug 17, 2026 • Review Period: W33 (9/8 – 15/8)</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="manualRefresh()" title="Re-check for published data updates" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 flex items-center gap-2">
+                    <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Refresh
+                </button>
+                <div class="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800">
+                    <button onclick="filterRegion('all')" id="btn-all" class="region-btn active px-4 py-2 rounded-lg text-xs font-semibold text-slate-300">Nationwide</button>
+                    <button onclick="filterRegion('South')" id="btn-South" class="region-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-300">South</button>
+                    <button onclick="filterRegion('Central')" id="btn-Central" class="region-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-300">Central</button>
+                    <button onclick="filterRegion('North')" id="btn-North" class="region-btn px-4 py-2 rounded-lg text-xs font-semibold text-slate-300">North</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="p-8 space-y-8">
+
+            <!-- METRIC CARDS -->
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="glass-card p-5 rounded-2xl relative overflow-hidden">
+                    <p class="text-xs text-slate-400 font-medium">Total Weekly Applicants</p>
+                    <div class="flex items-baseline justify-between mt-3">
+                        <h3 class="text-3xl font-bold text-white" id="kpi-applicants">145</h3>
+                        <span class="text-xs font-semibold text-emerald-400" id="kpi-region-tag">Nationwide</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-3 pt-3 border-t border-slate-800/80" id="kpi-applicants-sub">South: 97 | North/Central: 48</p>
+                </div>
+                <div class="glass-card p-5 rounded-2xl relative overflow-hidden">
+                    <p class="text-xs text-slate-400 font-medium">Weekly Pass</p>
+                    <div class="flex items-baseline justify-between mt-3">
+                        <h3 class="text-3xl font-bold text-emerald-400" id="kpi-pass">10</h3>
+                        <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">Passed</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-3 pt-3 border-t border-slate-800/80" id="kpi-pass-sub">South: 7 • Central: 2 • North: 1</p>
+                </div>
+                <div class="glass-card p-5 rounded-2xl relative overflow-hidden">
+                    <p class="text-xs text-slate-400 font-medium">Active Hiring Requests</p>
+                    <div class="flex items-baseline justify-between mt-3">
+                        <h3 class="text-3xl font-bold text-blue-400" id="kpi-active">38</h3>
+                        <span class="text-xs font-semibold text-slate-400">Open Slots</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-3 pt-3 border-t border-slate-800/80" id="kpi-active-sub">South: 25 | North: 10 | Central: 3</p>
+                </div>
+                <div class="glass-card p-5 rounded-2xl relative overflow-hidden">
+                    <p class="text-xs text-slate-400 font-medium">Weekly Onboard Net</p>
+                    <div class="flex items-baseline justify-between mt-3">
+                        <h3 class="text-3xl font-bold text-rose-400" id="kpi-net">+34</h3>
+                        <span class="text-xs font-semibold text-slate-400">Net Growth</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-3 pt-3 border-t border-slate-800/80" id="kpi-net-sub">37 Onboarded / 3 Resigned</p>
+                </div>
+            </section>
+
+            <!-- VIEW 1: HIRING PIPELINE -->
+            <div id="view-pipeline" class="view-section space-y-8">
+                <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl lg:col-span-2">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                                <i data-lucide="layers" class="w-4 h-4 text-rose-400"></i> Weekly Hiring Pipeline
+                            </h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-300">
+                                <thead class="bg-slate-800/60 text-slate-400 uppercase">
+                                    <tr><th class="p-3">Region</th><th class="p-3 text-center">NSO</th><th class="p-3 text-center">NSO Exist.</th><th class="p-3 text-center">Exist.</th><th class="p-3 text-right">Total</th></tr>
+                                </thead>
+                                <tbody id="pipeline-tbody" class="divide-y divide-slate-800/60"></tbody>
+                            </table>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-800/80">
+                            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                                <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">New Requests</span>
+                                <h4 class="text-lg font-bold text-white mt-1" id="new-req-title">11 NEW</h4>
+                                <p class="text-xs text-slate-400 mt-2" id="new-req-desc">South: 6 | North: 4 | Central: 1</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                                <span class="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Active Requests</span>
+                                <h4 class="text-lg font-bold text-white mt-1" id="act-req-title">38 REQUESTS</h4>
+                                <p class="text-xs text-slate-400 mt-2" id="act-req-desc">South: 25 | North: 10 | Central: 3</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-semibold text-white mb-1 flex items-center gap-2">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-400"></i> Weekly Pass Trend
+                            </h3>
+                            <p class="text-xs text-slate-400 mb-4" id="trend-subtitle">W30 to W33 Breakdown</p>
+                        </div>
+                        <div class="h-60 relative"><canvas id="weeklyChart"></canvas></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW 2: TURNOVER ANALYTICS -->
+            <div id="view-turnover" class="view-section hidden space-y-8">
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-base font-semibold text-white">YTD Turnover Rate by RM/AM</h3>
+                            <span class="text-xs text-slate-400">First 8 Months</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-300">
+                                <thead class="bg-slate-800/60 text-slate-400 uppercase">
+                                    <tr><th class="p-2.5">RM / AM</th><th class="p-2.5 text-center">Avg HC</th><th class="p-2.5 text-center">Resigned</th><th class="p-2.5 text-right">Turnover Rate</th></tr>
+                                </thead>
+                                <tbody id="turnover-rm-tbody" class="divide-y divide-slate-800/60"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-base font-semibold text-white">Turnover Rate by OM & Forecast 2026</h3>
+                            <span class="text-xs text-emerald-400 font-medium">8M Actual vs FC</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-300">
+                                <thead class="bg-slate-800/60 text-slate-400 uppercase">
+                                    <tr><th class="p-2">OM</th><th class="p-2 text-center">Avg HC</th><th class="p-2 text-center">8M Rate</th><th class="p-2 text-right">FC Rate</th></tr>
+                                </thead>
+                                <tbody id="turnover-om-tbody" class="divide-y divide-slate-800/60"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW 3: DM RESIGNATIONS -->
+            <div id="view-resignations" class="view-section hidden space-y-8">
+                <section class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4 text-rose-400"></i> Resignation Rate by District Manager (DM)
+                        </h3>
+                        <span class="text-xs text-slate-400">First 8 Months</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="bg-slate-800/60 text-slate-400 uppercase">
+                                <tr><th class="p-2.5">Region</th><th class="p-2.5">DM Name</th><th class="p-2.5 text-center">Total Employees</th><th class="p-2.5 text-center">Total Resign</th><th class="p-2.5 text-right">% Resignation</th></tr>
+                            </thead>
+                            <tbody id="dm-tbody" class="divide-y divide-slate-800/60"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="glass-card p-6 rounded-2xl">
+                    <h3 class="text-base font-semibold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i> Resignation Logs Filtered by Region
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="bg-slate-800/60 text-slate-400 uppercase">
+                                <tr><th class="p-2.5">Full Name</th><th class="p-2.5">Region</th><th class="p-2.5">Store / Province</th><th class="p-2.5">DM</th><th class="p-2.5">Service Start</th><th class="p-2.5">Resign Date</th><th class="p-2.5 text-center">Working Days</th><th class="p-2.5">Reason</th></tr>
+                            </thead>
+                            <tbody id="logs-tbody" class="divide-y divide-slate-800/60"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="sync-toast" class="fixed bottom-6 right-6 bg-blue-600 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none flex items-center gap-2 z-50">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i> <span>Data updated from published data.json</span>
+    </div>
+
+    <script>
+        let rawData;
+        let currentRegion = 'all';
+        let trendChart;
+
+        let lastDataSnapshot = null;
+
+        function showSyncToast() {
+            const toast = document.getElementById('sync-toast');
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2200);
+        }
+
+        function sourceLabel(source) {
+            if (source === 'file') return 'Data source: Published data.json';
+            if (source === 'draft') return 'Data source: Local draft (not published)';
+            return 'Data source: Default sample (no data.json found yet)';
+        }
+
+        // Re-fetches data.json. If the content actually changed since the
+        // last check, re-renders the dashboard (and shows a toast when
+        // triggered automatically, so updates published on GitHub appear
+        // here without needing to edit this file).
+        async function refreshPublishedData(showToastOnChange) {
+            const { data, source } = await loadPublishedData();
+            const snapshot = JSON.stringify(data);
+            const changed = snapshot !== lastDataSnapshot;
+            lastDataSnapshot = snapshot;
+            rawData = data;
+            document.getElementById('data-source-tag').innerText = sourceLabel(source);
+            if (changed) {
+                filterRegion(currentRegion);
+                if (showToastOnChange) showSyncToast();
+            }
+        }
+
+        function manualRefresh() {
+            refreshPublishedData(true);
+        }
+
+        // Re-check whenever the tab regains focus (e.g. you published new
+        // data.json on GitHub, then switched back to this tab).
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') refreshPublishedData(true);
+        });
+
+        // Light periodic poll so the dashboard picks up published changes
+        // even if left open in the background.
+        setInterval(() => refreshPublishedData(true), 60000);
+
+        function switchView(view) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`nav-${view}`).classList.add('active');
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            if (view === 'overview') {
+                document.getElementById('view-pipeline').classList.remove('hidden');
+                document.getElementById('view-turnover').classList.remove('hidden');
+                document.getElementById('view-resignations').classList.remove('hidden');
+                document.getElementById('current-view-tag').innerText = 'OVERVIEW';
+            } else {
+                document.getElementById(`view-${view}`).classList.remove('hidden');
+                document.getElementById('current-view-tag').innerText = view.toUpperCase().replace('-', ' ');
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('weeklyChart').getContext('2d');
+            trendChart = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: rawData.weeklyTrends.weeks, datasets: [] },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#94A3B8', font: { size: 10 } } } },
+                    scales: {
+                        x: { ticks: { color: '#64748B' }, grid: { display: false } },
+                        y: { ticks: { color: '#64748B' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } }
+                    }
+                }
+            });
+        }
+
+        function filterRegion(region) {
+            currentRegion = region;
+            document.querySelectorAll('.region-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${region}`).classList.add('active');
+
+            document.getElementById('header-title').innerText = region === 'all' ? 'SEC HIRING | NATIONWIDE' : `SEC HIRING | ${region.toUpperCase()} REGION`;
+            document.getElementById('header-period').innerText = `${rawData.meta.reportDate} • Review Period: ${rawData.meta.reviewPeriod}`;
+
+            const r = rawData.regions[region] || rawData.regions.all;
+            document.getElementById('kpi-applicants').innerText = r.applicants;
+            document.getElementById('kpi-region-tag').innerText = r.label;
+            document.getElementById('kpi-applicants-sub').innerText = r.applicantsSub;
+            document.getElementById('kpi-pass').innerText = r.pass;
+            document.getElementById('kpi-pass-sub').innerText = r.passSub;
+            document.getElementById('kpi-active').innerText = r.active;
+            document.getElementById('kpi-active-sub').innerText = r.activeSub;
+            document.getElementById('kpi-net').innerText = r.net;
+            document.getElementById('kpi-net-sub').innerText = r.netSub;
+            document.getElementById('new-req-title').innerText = r.newReqTitle;
+            document.getElementById('new-req-desc').innerText = r.newReqDesc;
+            document.getElementById('act-req-title').innerText = r.actReqTitle;
+            document.getElementById('act-req-desc').innerText = r.actReqDesc;
+
+            const pipelineTbody = document.getElementById('pipeline-tbody');
+            const filteredPipeline = region === 'all' ? rawData.pipeline : rawData.pipeline.filter(p => p.region === region);
+            pipelineTbody.innerHTML = filteredPipeline.map(item => `
+                <tr class="hover:bg-slate-800/30">
+                    <td class="p-3 font-medium text-white">${item.region}</td>
+                    <td class="p-3 text-center">${item.nso}</td>
+                    <td class="p-3 text-center">${item.nsoExist}</td>
+                    <td class="p-3 text-center">${item.exist}</td>
+                    <td class="p-3 text-right font-bold text-rose-400">${item.total}</td>
+                </tr>`).join('');
+
+            const dmTbody = document.getElementById('dm-tbody');
+            const filteredDM = region === 'all' ? rawData.dmResignations : rawData.dmResignations.filter(d => d.region === region);
+            dmTbody.innerHTML = filteredDM.map(item => `
+                <tr class="hover:bg-slate-800/30">
+                    <td class="p-2.5 font-bold text-slate-400">${item.region}</td>
+                    <td class="p-2.5 font-medium text-white">${item.name}</td>
+                    <td class="p-2.5 text-center">${item.emp}</td>
+                    <td class="p-2.5 text-center">${item.resign}</td>
+                    <td class="p-2.5 text-right font-bold ${parseInt(item.rate) > 40 ? 'text-rose-400' : 'text-amber-400'}">${item.rate}</td>
+                </tr>`).join('');
+
+            const logsTbody = document.getElementById('logs-tbody');
+            const filteredLogs = region === 'all' ? rawData.logs : rawData.logs.filter(l => l.region === region);
+            logsTbody.innerHTML = filteredLogs.length > 0 ? filteredLogs.map(item => `
+                <tr class="hover:bg-slate-800/30">
+                    <td class="p-2.5 font-medium text-white">${item.name}</td>
+                    <td class="p-2.5 text-slate-400">${item.region}</td>
+                    <td class="p-2.5 text-slate-400">${item.store}</td>
+                    <td class="p-2.5">${item.dm}</td>
+                    <td class="p-2.5">${item.start}</td>
+                    <td class="p-2.5">${item.resign}</td>
+                    <td class="p-2.5 text-center font-semibold text-amber-400">${item.days}</td>
+                    <td class="p-2.5 text-rose-300">${item.reason}</td>
+                </tr>`).join('') : `<tr><td colspan="8" class="p-4 text-center text-slate-500">No resignation records for this region</td></tr>`;
+
+            document.getElementById('turnover-rm-tbody').innerHTML = rawData.turnoverByRM.map(item => `
+                <tr><td class="p-2.5 font-medium text-white">${item.name}</td><td class="text-center">${item.avgHC}</td><td class="text-center">${item.resigned}</td><td class="text-right font-semibold ${parseFloat(item.rate) > 25 ? 'text-rose-400' : 'text-emerald-400'}">${item.rate}</td></tr>`).join('');
+
+            document.getElementById('turnover-om-tbody').innerHTML = rawData.turnoverByOM.map(item => `
+                <tr><td class="p-2 font-medium text-white">${item.name}</td><td class="text-center">${item.avgHC}</td><td class="text-center font-semibold ${parseFloat(item.rate8M) > 25 ? 'text-rose-400' : 'text-amber-400'}">${item.rate8M}</td><td class="text-right font-semibold text-rose-500">${item.rateFC}</td></tr>`).join('');
+
+            trendChart.data.labels = rawData.weeklyTrends.weeks;
+            document.getElementById('trend-subtitle').innerText = `${rawData.weeklyTrends.weeks[0]} to ${rawData.weeklyTrends.weeks[rawData.weeklyTrends.weeks.length - 1]} Breakdown`;
+            if (region === 'all') {
+                trendChart.data.datasets = [
+                    { label: 'South', data: rawData.weeklyTrends.South, backgroundColor: '#E11D48', borderRadius: 4 },
+                    { label: 'Central', data: rawData.weeklyTrends.Central, backgroundColor: '#F59E0B', borderRadius: 4 },
+                    { label: 'North', data: rawData.weeklyTrends.North, backgroundColor: '#3B82F6', borderRadius: 4 }
+                ];
+            } else {
+                const color = region === 'South' ? '#E11D48' : region === 'Central' ? '#F59E0B' : '#3B82F6';
+                trendChart.data.datasets = [{ label: `${region} Region Pass`, data: rawData.weeklyTrends[region], backgroundColor: color, borderRadius: 6 }];
+            }
+            trendChart.update();
+        }
+
+        window.onload = async () => {
+            lucide.createIcons();
+            const { data, source } = await loadPublishedData();
+            rawData = data;
+            lastDataSnapshot = JSON.stringify(data);
+            document.getElementById('data-source-tag').innerText = sourceLabel(source);
+            initChart();
+            filterRegion('all');
+            switchView('overview');
+        };
+    </script>
+</body>
+</html>
