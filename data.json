@@ -6,7 +6,7 @@
   "regions": {
     "all": {
       "label": "Nationwide",
-      "applicants": 145,
+      "applicants": 148,
       "applicantsSub": "South: 97 | North/Central: 48",
       "pass": 10,
       "passSub": "South: 7 • Central: 2 • North: 1",
@@ -21,7 +21,7 @@
     },
     "South": {
       "label": "South Region",
-      "applicants": 97,
+      "applicants": 90,
       "applicantsSub": "66.8% of Nationwide Applicants",
       "pass": 7,
       "passSub": "NSO: 2 | NSO Exist: 1 | Exist: 4",
