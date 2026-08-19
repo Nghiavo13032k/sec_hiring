@@ -98,7 +98,7 @@
                     <p class="text-[11px] text-slate-400 mt-3 pt-3 border-t border-slate-800/80" id="kpi-applicants-sub">South: 97 | North/Central: 48</p>
                 </div>
                 <div class="glass-card p-5 rounded-2xl relative overflow-hidden">
-                    <p class="text-xs text-slate-400 font-medium">Weekly Pass</p>
+                    <p class="text-xs text-slate-400 font-medium">Weekly Pass (9/8 – 15/8)</p>
                     <div class="flex items-baseline justify-between mt-3">
                         <h3 class="text-3xl font-bold text-emerald-400" id="kpi-pass">10</h3>
                         <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">Passed</span>
@@ -206,7 +206,7 @@
                         <h3 class="text-base font-semibold text-white flex items-center gap-2">
                             <i data-lucide="users" class="w-4 h-4 text-rose-400"></i> Resignation Rate by District Manager (DM)
                         </h3>
-                        <span class="text-xs text-slate-400">First 8 Months</span>
+                        <span class="text-xs text-slate-400">First 8 Months (Up to 14/08)</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs text-slate-300">
@@ -244,6 +244,26 @@
         let currentRegion = 'all';
         let trendChart;
 
+        // Safety net: if shared-data.js failed to load for any reason
+        // (wrong path, not uploaded, blocked, etc.), fall back to a
+        // minimal built-in copy so region filtering never breaks.
+        const FALLBACK_DATA = {
+            meta: { reportDate: 'Aug 17, 2026', reviewPeriod: 'W33 (9/8 – 15/8)' },
+            regions: {
+                all: { label: 'Nationwide', applicants: 145, applicantsSub: 'South: 97 | North/Central: 48', pass: 10, passSub: 'South: 7 • Central: 2 • North: 1', active: 38, activeSub: 'South: 25 | North: 10 | Central: 3', net: '+34', netSub: '37 Onboarded / 3 Resigned', newReqTitle: '11 NEW', newReqDesc: 'South: 6 | North: 4 | Central: 1', actReqTitle: '38 REQUESTS', actReqDesc: 'South: 25 | North: 10 | Central: 3' },
+                South: { label: 'South Region', applicants: 97, applicantsSub: '66.8% of Nationwide Applicants', pass: 7, passSub: 'NSO: 2 | NSO Exist: 1 | Exist: 4', active: 25, activeSub: 'NSO: 7 | NSO Exist: 1 | Exist: 17', net: '+24', netSub: '26 Onboarded / 2 Resigned', newReqTitle: '6 NEW', newReqDesc: 'NSO: 2 | NSO Exist: 1 | Exist: 3', actReqTitle: '25 REQUESTS', actReqDesc: 'NSO: 7 | NSO Exist: 1 | Exist: 17' },
+                Central: { label: 'Central Region', applicants: 24, applicantsSub: 'Central Applicants Breakdown', pass: 2, passSub: 'Exist: 2', active: 3, activeSub: 'NSO: 1 | NSO Exist: 1 | Exist: 1', net: '+5', netSub: '6 Onboarded / 1 Resigned', newReqTitle: '1 NEW', newReqDesc: 'NSO: 0 | NSO Exist: 0 | Exist: 1', actReqTitle: '3 REQUESTS', actReqDesc: 'NSO: 1 | NSO Exist: 1 | Exist: 1' },
+                North: { label: 'North Region', applicants: 24, applicantsSub: 'North Applicants Breakdown', pass: 1, passSub: 'Exist: 1', active: 10, activeSub: 'NSO: 4 | NSO Exist: 0 | Exist: 6', net: '+5', netSub: '5 Onboarded / 0 Resigned', newReqTitle: '4 NEW', newReqDesc: 'NSO: 2 | NSO Exist: 0 | Exist: 2', actReqTitle: '10 REQUESTS', actReqDesc: 'NSO: 4 | NSO Exist: 0 | Exist: 6' }
+            },
+            pipeline: [
+                { region: 'South', nso: 2, nsoExist: 1, exist: 4, total: 7 },
+                { region: 'North', nso: 0, nsoExist: 0, exist: 1, total: 1 },
+                { region: 'Central', nso: 0, nsoExist: 0, exist: 2, total: 2 }
+            ],
+            weeklyTrends: { weeks: ['W30', 'W31', 'W32', 'W33'], South: [13, 10, 7, 7], Central: [5, 4, 3, 2], North: [2, 2, 2, 1] },
+            dmResignations: [], logs: [], turnoverByRM: [], turnoverByOM: []
+        };
+
         let lastDataSnapshot = null;
 
         function showSyncToast() {
@@ -255,6 +275,7 @@
         function sourceLabel(source) {
             if (source === 'file') return 'Data source: Published data.json';
             if (source === 'draft') return 'Data source: Local draft (not published)';
+            if (source === 'fallback-error') return 'Data source: Built-in sample (shared-data.js failed to load)';
             return 'Data source: Default sample (no data.json found yet)';
         }
 
@@ -263,6 +284,7 @@
         // triggered automatically, so updates published on GitHub appear
         // here without needing to edit this file).
         async function refreshPublishedData(showToastOnChange) {
+            if (typeof loadPublishedData !== 'function') return; // shared-data.js unavailable — nothing to refresh
             const { data, source } = await loadPublishedData();
             const snapshot = JSON.stringify(data);
             const changed = snapshot !== lastDataSnapshot;
@@ -403,7 +425,17 @@
 
         window.onload = async () => {
             lucide.createIcons();
-            const { data, source } = await loadPublishedData();
+            let data, source;
+            try {
+                if (typeof loadPublishedData !== 'function') {
+                    throw new Error('shared-data.js did not load — check the file is uploaded alongside sec-hiring-report.html');
+                }
+                ({ data, source } = await loadPublishedData());
+            } catch (err) {
+                console.error('Falling back to built-in sample data:', err);
+                data = JSON.parse(JSON.stringify(FALLBACK_DATA));
+                source = 'fallback-error';
+            }
             rawData = data;
             lastDataSnapshot = JSON.stringify(data);
             document.getElementById('data-source-tag').innerText = sourceLabel(source);
