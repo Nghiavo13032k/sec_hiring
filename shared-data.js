@@ -74,7 +74,24 @@ const DEFAULT_DATA = {
         { name: 'Nguyen Hieu Minh', avgHC: 148, rate8M: '26.4%', rateFC: '39.5%' },
         { name: 'Nguyen Thi Trang Tri', avgHC: 91, rate8M: '21.9%', rateFC: '32.9%' },
         { name: 'Le Thi Thuy Lien', avgHC: 91, rate8M: '18.7%', rateFC: '28.0%' }
-    ]
+    ],
+    turnoverMonthly: {
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+        byRM: [
+            { name: 'HC03000006 - Nguyễn Văn Thành', data: [3.9, 5.6, 2.4, 2.4, 0.8, 5.1, 4.3, 0.0] },
+            { name: 'HC08000007 - Hoàng Minh Đức', data: [3.4, 3.5, 5.4, 2.5, 4.8, 3.2, 3.1, 0.6] },
+            { name: 'HC09000010 - Nguyễn Chí Đông', data: [3.3, 1.1, 1.1, 3.2, 5.1, 3.0, 2.0, 0.0] },
+            { name: 'HC12000004 - Phạm Văn Năm', data: [3.3, 2.3, 5.2, 4.3, 4.1, 3.7, 3.3, 0.3] }
+        ],
+        byOM: [
+            { name: 'Bui Kim Tuc', data: [2.3, 2.3, 7.1, 6.1, 2.4, 2.3, 4.5, 0.0] },
+            { name: 'Le Thi Thuy Lien', data: [3.3, 1.1, 5.5, 3.2, 1.1, 3.2, 1.1, 0.0] },
+            { name: 'Lu Ha Long', data: [2.2, 2.2, 5.3, 3.3, 7.4, 3.0, 2.0, 1.9] },
+            { name: 'Ngo Thi Phuong Vi', data: [7.3, 2.0, 3.8, 3.1, 2.4, 6.8, 5.3, 0.0] },
+            { name: 'Nguyen Hieu Minh', data: [1.4, 3.4, 3.4, 6.1, 5.7, 2.7, 3.9, 0.0] },
+            { name: 'Nguyen Thi Trang Tri', data: [1.1, 2.0, 7.6, 3.2, 5.7, 1.1, 1.1, 0.0] }
+        ]
+    }
 };
 
 // Deep clone helper (avoids mutating DEFAULT_DATA)
