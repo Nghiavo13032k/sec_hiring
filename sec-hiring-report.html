@@ -197,6 +197,28 @@
                         </div>
                     </div>
                 </section>
+
+                <!-- Monthly Turnover Trend Charts -->
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-base font-semibold text-white">Turnover Rate by RM / AM</h3>
+                            <span class="text-xs text-slate-400" id="rmAmMonthlyRange">Jan - Aug</span>
+                        </div>
+                        <div class="h-80 relative">
+                            <canvas id="rmAmMonthlyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-base font-semibold text-white">Turnover Rate by OM</h3>
+                            <span class="text-xs text-slate-400" id="omMonthlyRange">Jan - Aug</span>
+                        </div>
+                        <div class="h-80 relative">
+                            <canvas id="omMonthlyChart"></canvas>
+                        </div>
+                    </div>
+                </section>
             </div>
 
             <!-- VIEW 3: DM RESIGNATIONS -->
@@ -243,6 +265,7 @@
         let rawData;
         let currentRegion = 'all';
         let trendChart;
+        let rmAmMonthlyChart, omMonthlyChart;
 
         // Safety net: if shared-data.js failed to load for any reason
         // (wrong path, not uploaded, blocked, etc.), fall back to a
@@ -343,6 +366,54 @@
             });
         }
 
+        // Color palette for monthly turnover trend lines (readable on the dark background)
+        const MONTHLY_LINE_COLORS = ['#60A5FA', '#FB923C', '#4ADE80', '#38BDF8', '#C084FC', '#A3E635', '#F472B6', '#FACC15'];
+
+        function monthlyLineOptions() {
+            return {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10, padding: 10, usePointStyle: true, color: '#94A3B8', font: { size: 10 } } },
+                    tooltip: { callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { color: '#64748B', callback: v => v.toFixed(1) + '%' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+                    x: { ticks: { color: '#64748B' }, grid: { display: false } }
+                }
+            };
+        }
+
+        function initMonthlyTurnoverCharts() {
+            const rmCtx = document.getElementById('rmAmMonthlyChart').getContext('2d');
+            rmAmMonthlyChart = new Chart(rmCtx, { type: 'line', data: { labels: [], datasets: [] }, options: monthlyLineOptions() });
+            const omCtx = document.getElementById('omMonthlyChart').getContext('2d');
+            omMonthlyChart = new Chart(omCtx, { type: 'line', data: { labels: [], datasets: [] }, options: monthlyLineOptions() });
+        }
+
+        function renderMonthlyTurnoverCharts() {
+            const tm = rawData.turnoverMonthly;
+            if (!tm || !rmAmMonthlyChart || !omMonthlyChart) return;
+            const months = tm.months;
+            const rangeLabel = months.length > 0 ? `${months[0]} - ${months[months.length - 1]}` : '';
+            document.getElementById('rmAmMonthlyRange').innerText = rangeLabel;
+            document.getElementById('omMonthlyRange').innerText = rangeLabel;
+
+            rmAmMonthlyChart.data.labels = months;
+            rmAmMonthlyChart.data.datasets = (tm.byRM || []).map((p, i) => ({
+                label: p.name, data: p.data, borderColor: MONTHLY_LINE_COLORS[i % MONTHLY_LINE_COLORS.length],
+                backgroundColor: 'transparent', tension: 0.3, borderWidth: 2.5, pointRadius: 3
+            }));
+            rmAmMonthlyChart.update();
+
+            omMonthlyChart.data.labels = months;
+            omMonthlyChart.data.datasets = (tm.byOM || []).map((p, i) => ({
+                label: p.name, data: p.data, borderColor: MONTHLY_LINE_COLORS[i % MONTHLY_LINE_COLORS.length],
+                backgroundColor: 'transparent', tension: 0.3, borderWidth: 2.5, pointRadius: 3
+            }));
+            omMonthlyChart.update();
+        }
+
         function filterRegion(region) {
             currentRegion = region;
             document.querySelectorAll('.region-btn').forEach(btn => btn.classList.remove('active'));
@@ -408,6 +479,8 @@
             document.getElementById('turnover-om-tbody').innerHTML = rawData.turnoverByOM.map(item => `
                 <tr><td class="p-2 font-medium text-white">${item.name}</td><td class="text-center">${item.avgHC}</td><td class="text-center font-semibold ${parseFloat(item.rate8M) > 25 ? 'text-rose-400' : 'text-amber-400'}">${item.rate8M}</td><td class="text-right font-semibold text-rose-500">${item.rateFC}</td></tr>`).join('');
 
+            renderMonthlyTurnoverCharts();
+
             trendChart.data.labels = rawData.weeklyTrends.weeks;
             document.getElementById('trend-subtitle').innerText = `${rawData.weeklyTrends.weeks[0]} to ${rawData.weeklyTrends.weeks[rawData.weeklyTrends.weeks.length - 1]} Breakdown`;
             if (region === 'all') {
@@ -440,6 +513,7 @@
             lastDataSnapshot = JSON.stringify(data);
             document.getElementById('data-source-tag').innerText = sourceLabel(source);
             initChart();
+            initMonthlyTurnoverCharts();
             filterRegion('all');
             switchView('overview');
         };
