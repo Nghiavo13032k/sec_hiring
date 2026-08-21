@@ -1,66 +1,66 @@
 {
   "meta": {
-    "reportDate": "Aug 17, 2026",
-    "reviewPeriod": "W33 (9/8 – 15/8)"
+    "reportDate": "Aug 23, 2026",
+    "reviewPeriod": "W34 (16/8 – 22/8)"
   },
   "regions": {
     "all": {
       "label": "Nationwide",
-      "applicants": 145,
-      "applicantsSub": "South: 97 | North/Central: 48",
-      "pass": 10,
-      "passSub": "South: 7 • Central: 2 • North: 1",
-      "active": 38,
-      "activeSub": "South: 25 | North: 10 | Central: 3",
-      "net": "+34",
-      "netSub": "37 Onboarded / 3 Resigned",
-      "newReqTitle": "11 NEW",
-      "newReqDesc": "South: 6 | North: 4 | Central: 1",
-      "actReqTitle": "38 REQUESTS",
-      "actReqDesc": "South: 25 | North: 10 | Central: 3"
+      "applicants": 115,
+      "applicantsSub": "South: 86 | Central: 24 | North: 5",
+      "pass": 15,
+      "passSub": "South: 9 • Central: 2 • North: 4",
+      "active": 37,
+      "activeSub": "South: 25 | North: 10 | Central: 2",
+      "net": "+42",
+      "netSub": "51 Onboarded / 9 Resigned",
+      "newReqTitle": "13 NEW",
+      "newReqDesc": "South: 9 | North: 3 | Central: 1",
+      "actReqTitle": "37 REQUESTS",
+      "actReqDesc": "South: 25 | North: 10 | Central: 2"
     },
     "South": {
       "label": "South Region",
-      "applicants": 97,
-      "applicantsSub": "66.8% of Nationwide Applicants",
-      "pass": 7,
-      "passSub": "NSO: 2 | NSO Exist: 1 | Exist: 4",
+      "applicants": 86,
+      "applicantsSub": "74.8% of Nationwide Applicants",
+      "pass": 9,
+      "passSub": "NSO: 5 | NSO Exist: 0 | Exist: 4",
       "active": 25,
-      "activeSub": "NSO: 7 | NSO Exist: 1 | Exist: 17",
-      "net": "+24",
-      "netSub": "26 Onboarded / 2 Resigned",
-      "newReqTitle": "6 NEW",
-      "newReqDesc": "NSO: 2 | NSO Exist: 1 | Exist: 3",
+      "activeSub": "NSO: 5 | NSO Exist: 1 | Exist: 19",
+      "net": "+28",
+      "netSub": "34 Onboarded / 6 Resigned",
+      "newReqTitle": "9 NEW",
+      "newReqDesc": "NSO: 3 | NSO Exist: 0 | Exist: 6",
       "actReqTitle": "25 REQUESTS",
-      "actReqDesc": "NSO: 7 | NSO Exist: 1 | Exist: 17"
+      "actReqDesc": "NSO: 5 | NSO Exist: 1 | Exist: 19"
     },
     "Central": {
       "label": "Central Region",
       "applicants": 24,
-      "applicantsSub": "Central Applicants Breakdown",
+      "applicantsSub": "20.9% of Nationwide Applicants",
       "pass": 2,
-      "passSub": "Exist: 2",
-      "active": 3,
-      "activeSub": "NSO: 1 | NSO Exist: 1 | Exist: 1",
-      "net": "+5",
-      "netSub": "6 Onboarded / 1 Resigned",
+      "passSub": "NSO: 0 | NSO Exist: 0 | Exist: 2",
+      "active": 2,
+      "activeSub": "NSO: 0 | NSO Exist: 2 | Exist: 0",
+      "net": "+6",
+      "netSub": "8 Onboarded / 2 Resigned",
       "newReqTitle": "1 NEW",
       "newReqDesc": "NSO: 0 | NSO Exist: 0 | Exist: 1",
-      "actReqTitle": "3 REQUESTS",
-      "actReqDesc": "NSO: 1 | NSO Exist: 1 | Exist: 1"
+      "actReqTitle": "2 REQUESTS",
+      "actReqDesc": "NSO: 0 | NSO Exist: 2 | Exist: 0"
     },
     "North": {
       "label": "North Region",
-      "applicants": 24,
-      "applicantsSub": "North Applicants Breakdown",
-      "pass": 1,
-      "passSub": "Exist: 1",
+      "applicants": 5,
+      "applicantsSub": "4.3% of Nationwide Applicants",
+      "pass": 4,
+      "passSub": "NSO: 2 | NSO Exist: 0 | Exist: 2",
       "active": 10,
       "activeSub": "NSO: 4 | NSO Exist: 0 | Exist: 6",
-      "net": "+5",
-      "netSub": "5 Onboarded / 0 Resigned",
-      "newReqTitle": "4 NEW",
-      "newReqDesc": "NSO: 2 | NSO Exist: 0 | Exist: 2",
+      "net": "+8",
+      "netSub": "9 Onboarded / 1 Resigned",
+      "newReqTitle": "3 NEW",
+      "newReqDesc": "NSO: 2 | NSO Exist: 0 | Exist: 1",
       "actReqTitle": "10 REQUESTS",
       "actReqDesc": "NSO: 4 | NSO Exist: 0 | Exist: 6"
     }
@@ -68,17 +68,17 @@
   "pipeline": [
     {
       "region": "South",
-      "nso": 2,
-      "nsoExist": 1,
+      "nso": 5,
+      "nsoExist": 0,
       "exist": 4,
-      "total": 7
+      "total": 9
     },
     {
       "region": "North",
-      "nso": 0,
+      "nso": 2,
       "nsoExist": 0,
-      "exist": 1,
-      "total": 1
+      "exist": 2,
+      "total": 4
     },
     {
       "region": "Central",
@@ -90,28 +90,28 @@
   ],
   "weeklyTrends": {
     "weeks": [
-      "W30",
-      "W31",
-      "W32",
-      "W33"
+      "W31 (26/7-1/8)",
+      "W32 (2/8-8/8)",
+      "W33 (9/8-15/8)",
+      "W34 (16/8-22/8)"
     ],
     "South": [
-      13,
       10,
+      13,
       7,
-      7
+      9
     ],
     "Central": [
-      5,
       4,
-      3,
+      2,
+      2,
       2
     ],
     "North": [
       2,
       2,
-      2,
-      1
+      1,
+      4
     ]
   },
   "dmResignations": [
@@ -123,53 +123,32 @@
       "rate": "57%"
     },
     {
-      "region": "South",
-      "name": "Nguyễn Thị Thanh Thảo",
-      "emp": 17,
-      "resign": 8,
-      "rate": "47%"
-    },
-    {
-      "region": "South",
-      "name": "Đặng Thị Thanh Hồng",
-      "emp": 15,
-      "resign": 6,
-      "rate": "40%"
-    },
-    {
-      "region": "South",
-      "name": "Trần Ngọc Nhanh",
-      "emp": 14,
-      "resign": 5,
-      "rate": "36%"
-    },
-    {
-      "region": "South",
-      "name": "Nguyễn Thị Kim Ngân",
-      "emp": 35,
-      "resign": 12,
-      "rate": "34%"
-    },
-    {
-      "region": "South",
-      "name": "Phùng Thanh Long",
-      "emp": 12,
-      "resign": 4,
-      "rate": "33%"
-    },
-    {
-      "region": "South",
-      "name": "Lê Đình Thảo",
-      "emp": 23,
-      "resign": 7,
-      "rate": "30.43%"
-    },
-    {
       "region": "Central",
       "name": "Phạm Tuân",
       "emp": 18,
       "resign": 10,
       "rate": "56%"
+    },
+    {
+      "region": "South",
+      "name": "Đặng Thị Thanh Hồng",
+      "emp": 16,
+      "resign": 7,
+      "rate": "44%"
+    },
+    {
+      "region": "South",
+      "name": "Vũ Thị Mây Anh",
+      "emp": 17,
+      "resign": 7,
+      "rate": "41%"
+    },
+    {
+      "region": "Central",
+      "name": "Nguyễn Thị Tâm",
+      "emp": 5,
+      "resign": 2,
+      "rate": "40%"
     },
     {
       "region": "Central",
@@ -179,18 +158,32 @@
       "rate": "38%"
     },
     {
-      "region": "Central",
-      "name": "Phạm Thị Huệ",
+      "region": "South",
+      "name": "Nguyễn Thị Kim Ngân",
+      "emp": 35,
+      "resign": 13,
+      "rate": "37%"
+    },
+    {
+      "region": "South",
+      "name": "Phùng Thanh Long",
       "emp": 11,
       "resign": 4,
       "rate": "36%"
     },
     {
+      "region": "South",
+      "name": "Trần Ngọc Nhanh",
+      "emp": 14,
+      "resign": 5,
+      "rate": "36%"
+    },
+    {
       "region": "Central",
-      "name": "Phạm Kiều Chinh",
-      "emp": 3,
-      "resign": 1,
-      "rate": "33%"
+      "name": "Phạm Thị Huệ",
+      "emp": 11,
+      "resign": 4,
+      "rate": "36%"
     },
     {
       "region": "North",
@@ -201,10 +194,24 @@
     },
     {
       "region": "North",
-      "name": "Trịnh Thị My",
-      "emp": 9,
-      "resign": 3,
+      "name": "Phạm Kiều Chinh",
+      "emp": 3,
+      "resign": 1,
       "rate": "33%"
+    },
+    {
+      "region": "South",
+      "name": "Đỗ Nguyễn Nhựt Long",
+      "emp": 10,
+      "resign": 3,
+      "rate": "30.00%"
+    },
+    {
+      "region": "North",
+      "name": "Trịnh Thị My",
+      "emp": 10,
+      "resign": 3,
+      "rate": "30%"
     },
     {
       "region": "North",
@@ -214,42 +221,53 @@
       "rate": "30%"
     }
   ],
+  "topResignationStores": [
+    {
+      "store": "GRBDLK002 131 Le Thanh Tong BMT",
+      "province": "Dak Lak",
+      "dm": "Nguyen Thi Kim Thuong",
+      "totalResignations": 5
+    },
+    {
+      "store": "HCSCTH0005 No.01 3/2 Can Tho",
+      "province": "Can Tho",
+      "dm": "Nguyen Thi Kim Ngan",
+      "totalResignations": 5
+    },
+    {
+      "store": "HCSDNA0038 29 Thang 3 Da Nang",
+      "province": "Da Nang",
+      "dm": "Pham Tuan",
+      "totalResignations": 5
+    },
+    {
+      "store": "HCSDNA0014 239 Dien Bien Phu_DN",
+      "province": "Da Nang",
+      "dm": "Huynh Thi Kim Dung",
+      "totalResignations": 4
+    },
+    {
+      "store": "HCSHCM0348 Vo Van Ngan Thu Duc",
+      "province": "Ho Chi Minh",
+      "dm": "Tran Quoc Tu",
+      "totalResignations": 4
+    },
+    {
+      "store": "HCSHPH0020 Pruksa Hai Phong",
+      "province": "Hai Phong",
+      "dm": "Nguyen Thi Huong",
+      "totalResignations": 4
+    }
+  ],
   "logs": [
-    {
-      "name": "Y Layar Niê",
-      "region": "South",
-      "store": "GRBDLK002 131 Le Thanh Tong BMT",
-      "dm": "Nguyễn Thị Kim Thương",
-      "start": "04-Sep-23",
-      "resign": "01-Jan-26",
-      "days": 850,
-      "reason": "Family"
-    },
-    {
-      "name": "Nguyễn Phúc Anh Minh",
-      "region": "South",
-      "store": "GRBDLK002 131 Le Thanh Tong BMT",
-      "dm": "Nguyễn Thị Kim Thương",
-      "start": "23-Apr-24",
-      "resign": "02-May-26",
-      "days": 739,
-      "reason": "New job"
-    },
-    {
-      "name": "Trần Phạm Nam Phong",
-      "region": "South",
-      "store": "GRBDLK002 131 Le Thanh Tong BMT",
-      "dm": "Nguyễn Thị Kim Thương",
-      "start": "04-Aug-25",
-      "resign": "01-Jan-26",
-      "days": 150,
-      "reason": "Resign without notice"
-    },
     {
       "name": "Lê Ngọc Quang",
       "region": "Central",
       "store": "HCSDNA0038 29 Thang 3 Da Nang",
+      "province": "Da Nang",
       "dm": "Phạm Tuân",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
       "start": "24-Jul-23",
       "resign": "01-May-26",
       "days": 1012,
@@ -259,27 +277,62 @@
       "name": "Huỳnh Thanh Thông",
       "region": "Central",
       "store": "HCSDNA0038 29 Thang 3 Da Nang",
+      "province": "Da Nang",
       "dm": "Phạm Tuân",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
       "start": "22-Jul-24",
       "resign": "01-Jan-26",
       "days": 528,
       "reason": "Health"
     },
     {
+      "name": "Phan Văn Hành",
+      "region": "Central",
+      "store": "HCSDNA0038 29 Thang 3 Da Nang",
+      "province": "Da Nang",
+      "dm": "Phạm Tuân",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
+      "start": "25-Sep-23",
+      "resign": "01-Jun-26",
+      "days": 980,
+      "reason": "Health"
+    },
+    {
       "name": "Giáp Hoàng Hà",
       "region": "Central",
       "store": "HCSDNA0038 29 Thang 3 Da Nang",
+      "province": "Da Nang",
       "dm": "Phạm Tuân",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
       "start": "10-Mar-25",
       "resign": "01-Apr-26",
       "days": 387,
       "reason": "Personal"
     },
     {
+      "name": "Trần Bá Quốc",
+      "region": "Central",
+      "store": "HCSDNA0038 29 Thang 3 Da Nang",
+      "province": "Da Nang",
+      "dm": "Phạm Tuân",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
+      "start": "01-Sep-24",
+      "resign": "01-Feb-26",
+      "days": 518,
+      "reason": "Health"
+    },
+    {
       "name": "Thái Văn Phong",
       "region": "Central",
       "store": "GRBDNA008 233 Ng Van Thoai DNG",
+      "province": "Da Nang",
       "dm": "Phạm Thị Huệ",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
       "start": "10-Jun-24",
       "resign": "01-Mar-26",
       "days": 629,
@@ -289,45 +342,236 @@
       "name": "Nguyễn Thượng Hòa",
       "region": "Central",
       "store": "HCSDNA0025 338 Ng Van Linh DNG",
+      "province": "Da Nang",
       "dm": "Phạm Thị Huệ",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
       "start": "08-Sep-19",
       "resign": "01-Jun-26",
       "days": 2458,
       "reason": "Personal"
     },
     {
-      "name": "Nguyễn Thanh Tú",
-      "region": "South",
-      "store": "HCSBLI0001 Hoa Binh Bac Lieu",
-      "dm": "Phạm Thị Ngọc Thanh",
-      "start": "17-Jun-22",
-      "resign": "14-Aug-26",
-      "days": 1519,
+      "name": "Lý Quốc Phong",
+      "region": "Central",
+      "store": "HCSDNA0025 338 Ng Van Linh DNG",
+      "province": "Da Nang",
+      "dm": "Phạm Thị Huệ",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
+      "start": "09-Jan-25",
+      "resign": "01-Feb-26",
+      "days": 388,
+      "reason": "New Job"
+    },
+    {
+      "name": "Đỗ Văn Lộc",
+      "region": "Central",
+      "store": "HCSDNA0026 95 NG Van Thoai DNG",
+      "province": "Da Nang",
+      "dm": "Phạm Thị Huệ",
+      "om": "",
+      "amRm": "Hoàng Minh Đức",
+      "start": "01-Nov-25",
+      "resign": "14-May-26",
+      "days": 194,
       "reason": "Personal"
+    },
+    {
+      "name": "Y Layar Niê",
+      "region": "South",
+      "store": "GRBDLK002 131 Le Thanh Tong BMT",
+      "province": "Dak Lak",
+      "dm": "Nguyễn Thị Kim Thương",
+      "om": "Ngô Thị Phương Vi",
+      "amRm": "Phạm Văn Năm",
+      "start": "04-Sep-23",
+      "resign": "01-Jan-26",
+      "days": 850,
+      "reason": "Family"
+    },
+    {
+      "name": "Nguyễn Phúc Anh Minh",
+      "region": "South",
+      "store": "GRBDLK002 131 Le Thanh Tong BMT",
+      "province": "Dak Lak",
+      "dm": "Nguyễn Thị Kim Thương",
+      "om": "Ngô Thị Phương Vi",
+      "amRm": "Phạm Văn Năm",
+      "start": "23-Apr-24",
+      "resign": "02-May-26",
+      "days": 739,
+      "reason": "New job"
+    },
+    {
+      "name": "Trần Phạm Nam Phong",
+      "region": "South",
+      "store": "GRBDLK002 131 Le Thanh Tong BMT",
+      "province": "Dak Lak",
+      "dm": "Nguyễn Thị Kim Thương",
+      "om": "Ngô Thị Phương Vi",
+      "amRm": "Phạm Văn Năm",
+      "start": "04-Aug-25",
+      "resign": "01-Jan-26",
+      "days": 150,
+      "reason": "Resign without notice"
+    },
+    {
+      "name": "Sâm Văn Thụ",
+      "region": "South",
+      "store": "GRBDLK002 131 Le Thanh Tong BMT",
+      "province": "Dak Lak",
+      "dm": "Nguyễn Thị Kim Thương",
+      "om": "Ngô Thị Phương Vi",
+      "amRm": "Phạm Văn Năm",
+      "start": "01-Dec-25",
+      "resign": "22-Jan-26",
+      "days": 52,
+      "reason": "Family"
+    },
+    {
+      "name": "Ma Thiên Lảnh",
+      "region": "South",
+      "store": "GRBDLK002 131 Le Thanh Tong BMT",
+      "province": "Dak Lak",
+      "dm": "Nguyễn Thị Kim Thương",
+      "om": "Ngô Thị Phương Vi",
+      "amRm": "Phạm Văn Năm",
+      "start": "19-Mar-26",
+      "resign": "20-Apr-26",
+      "days": 32,
+      "reason": "Moving accommodation"
+    },
+    {
+      "name": "Trần Hoàng Tuấn",
+      "region": "South",
+      "store": "HCSCTH0011 91 3/2 Can Tho",
+      "province": "Can Tho",
+      "dm": "Nguyễn Thị Kim Ngân",
+      "om": "",
+      "amRm": "",
+      "start": "13-Sep-24",
+      "resign": "05-Aug-26",
+      "days": 691,
+      "reason": "Resigned"
+    },
+    {
+      "name": "Phạm Công Thắng",
+      "region": "Central",
+      "store": "HCSQNA0007 Phan Chu Trinh HoiAn",
+      "province": "Quang Nam",
+      "dm": "Lê Nhật Trung",
+      "om": "",
+      "amRm": "",
+      "start": "01-Sep-24",
+      "resign": "01-Aug-26",
+      "days": 699,
+      "reason": "Resigned"
     },
     {
       "name": "Nguyễn Minh Tuấn",
       "region": "Central",
       "store": "HCSDNA0017 214 Tran Phu DNG",
+      "province": "Da Nang",
       "dm": "Huỳnh Thị Kim Dung",
+      "om": "",
+      "amRm": "",
       "start": "17-Feb-25",
       "resign": "01-Aug-26",
       "days": 530,
       "reason": "Personal"
+    },
+    {
+      "name": "Nguyễn Thanh Tú",
+      "region": "South",
+      "store": "HCSBLI0001 Hoa Binh Bac Lieu",
+      "province": "Bac Lieu",
+      "dm": "Phạm Thị Ngọc Thanh",
+      "om": "",
+      "amRm": "",
+      "start": "17-Jun-22",
+      "resign": "04-Aug-26",
+      "days": 1509,
+      "reason": "Personal"
+    },
+    {
+      "name": "Lê Phát Giàu",
+      "region": "South",
+      "store": "GRBHCM025 Le Van Viet 2 ThuDuc",
+      "province": "Ho Chi Minh",
+      "dm": "Đỗ Nguyễn Nhựt Long",
+      "om": "",
+      "amRm": "",
+      "start": "12-May-25",
+      "resign": "01-Aug-26",
+      "days": 446,
+      "reason": "Resigned"
+    },
+    {
+      "name": "Võ Khắc Minh Tân",
+      "region": "South",
+      "store": "HCSHCM0329 Van Lang Center",
+      "province": "Ho Chi Minh",
+      "dm": "Nguyễn Anh Dũng",
+      "om": "",
+      "amRm": "",
+      "start": "01-Sep-18",
+      "resign": "16-Aug-26",
+      "days": 2906,
+      "reason": "Resigned"
+    },
+    {
+      "name": "Nguyễn Quang Lộc",
+      "region": "South",
+      "store": "HCSCTH0005 No.01 3/2 Can Tho",
+      "province": "Can Tho",
+      "dm": "Nguyễn Thị Kim Ngân",
+      "om": "",
+      "amRm": "",
+      "start": "13-Oct-25",
+      "resign": "02-Aug-26",
+      "days": 293,
+      "reason": "Resigned"
+    },
+    {
+      "name": "Huỳnh Thanh Tiến",
+      "region": "North",
+      "store": "HCSHNI0138 Geleximco Ha Noi",
+      "province": "Ha Noi",
+      "dm": "Nguyễn Thị Tâm",
+      "om": "",
+      "amRm": "",
+      "start": "18-Mar-26",
+      "resign": "06-Aug-26",
+      "days": 141,
+      "reason": "Resigned"
+    },
+    {
+      "name": "Chu Hồng Long",
+      "region": "South",
+      "store": "HCSBH00006 Hung Dao Vuong-DN",
+      "province": "Dong Nai",
+      "dm": "Thái Thị Xuân",
+      "om": "",
+      "amRm": "",
+      "start": "13-Apr-26",
+      "resign": "01-Aug-26",
+      "days": 110,
+      "reason": "Resigned"
     }
   ],
   "turnoverByRM": [
     {
       "name": "Hoang Minh Duc",
       "avgHC": 165,
-      "resigned": 44,
-      "rate": "26.7%"
+      "resigned": 45,
+      "rate": "27.3%"
     },
     {
       "name": "Pham Van Nam",
-      "avgHC": 672,
-      "resigned": 176,
-      "rate": "26.2%"
+      "avgHC": 673,
+      "resigned": 180,
+      "rate": "26.7%"
     },
     {
       "name": "Nguyen Van Thanh",
@@ -338,46 +582,52 @@
     {
       "name": "Nguyen Chi Dong",
       "avgHC": 95,
-      "resigned": 18,
-      "rate": "18.9%"
+      "resigned": 19,
+      "rate": "20.0%"
     }
   ],
   "turnoverByOM": [
     {
-      "name": "Ngo Thi Phuong Vi",
-      "avgHC": 163,
-      "rate8M": "31.3%",
-      "rateFC": "46.9%"
-    },
-    {
-      "name": "Lu Ha Long",
-      "avgHC": 94,
-      "rate8M": "27.7%",
-      "rateFC": "41.5%"
-    },
-    {
       "name": "Bui Kim Tuc",
       "avgHC": 85,
-      "rate8M": "27.1%",
-      "rateFC": "40.6%"
+      "resigned": 27,
+      "rate8M": "31.76%",
+      "rateFC": "47.65%"
+    },
+    {
+      "name": "Ngo Thi Phuong Vi",
+      "avgHC": 158,
+      "resigned": 49,
+      "rate8M": "31.01%",
+      "rateFC": "46.52%"
     },
     {
       "name": "Nguyen Hieu Minh",
-      "avgHC": 148,
-      "rate8M": "26.4%",
-      "rateFC": "39.5%"
+      "avgHC": 151,
+      "resigned": 46,
+      "rate8M": "30.46%",
+      "rateFC": "45.70%"
     },
     {
-      "name": "Nguyen Thi Trang Tri",
-      "avgHC": 91,
-      "rate8M": "21.9%",
-      "rateFC": "32.9%"
+      "name": "Lu Ha Long",
+      "avgHC": 99,
+      "resigned": 27,
+      "rate8M": "27.27%",
+      "rateFC": "40.91%"
     },
     {
       "name": "Le Thi Thuy Lien",
       "avgHC": 91,
-      "rate8M": "18.7%",
-      "rateFC": "28.0%"
+      "resigned": 18,
+      "rate8M": "19.78%",
+      "rateFC": "29.67%"
+    },
+    {
+      "name": "Nguyen Thi Trang Tri",
+      "avgHC": 89,
+      "resigned": 13,
+      "rate8M": "14.61%",
+      "rateFC": "21.91%"
     }
   ],
   "turnoverMonthly": {
@@ -402,7 +652,7 @@
           0.8,
           5.1,
           4.3,
-          0
+          0.0
         ]
       },
       {
@@ -412,10 +662,10 @@
           3.5,
           5.4,
           2.5,
-          4.8,
+          5.1,
           3.2,
           3.1,
-          0.6
+          1.2
         ]
       },
       {
@@ -426,9 +676,9 @@
           1.1,
           3.2,
           5.1,
-          3,
-          2,
-          0
+          3.0,
+          2.0,
+          1.0
         ]
       },
       {
@@ -441,7 +691,7 @@
           4.1,
           3.7,
           3.3,
-          0.3
+          0.8
         ]
       }
     ],
@@ -449,14 +699,14 @@
       {
         "name": "Bui Kim Tuc",
         "data": [
-          2.3,
-          2.3,
+          3.4,
+          4.7,
           7.1,
           6.1,
-          2.4,
-          2.3,
-          4.5,
-          0
+          2.5,
+          1.1,
+          5.6,
+          1.1
         ]
       },
       {
@@ -464,66 +714,142 @@
         "data": [
           3.3,
           1.1,
-          5.5,
-          3.2,
+          5.6,
+          4.5,
           1.1,
-          3.2,
+          3.3,
           1.1,
-          0
+          0.0
         ]
       },
       {
         "name": "Lu Ha Long",
         "data": [
-          2.2,
-          2.2,
-          5.3,
-          3.3,
-          7.4,
-          3,
-          2,
-          1.9
+          2.1,
+          2.1,
+          5.1,
+          4.1,
+          7.1,
+          3.2,
+          1.0,
+          2.8
         ]
       },
       {
         "name": "Ngo Thi Phuong Vi",
         "data": [
-          7.3,
-          2,
+          5.7,
+          2.0,
+          3.4,
+          3.3,
           3.8,
-          3.1,
-          2.4,
-          6.8,
-          5.3,
-          0
+          6.6,
+          4.9,
+          1.2
         ]
       },
       {
         "name": "Nguyen Hieu Minh",
         "data": [
-          1.4,
+          3.3,
           3.4,
-          3.4,
-          6.1,
-          5.7,
-          2.7,
+          4.7,
+          5.4,
+          5.5,
           3.9,
-          0
+          4.5,
+          0.0
         ]
       },
       {
         "name": "Nguyen Thi Trang Tri",
         "data": [
+          0.0,
+          0.0,
+          6.7,
+          2.3,
+          3.4,
           1.1,
-          2,
-          7.6,
-          3.2,
-          5.7,
           1.1,
-          1.1,
-          0
+          0.0
         ]
       }
     ]
+  },
+  "turnoverForecastOM": {
+    "months": [
+      "Aug",
+      "Sept",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "data": [
+      {
+        "name": "Bui Kim Tuc",
+        "forecasts": [
+          31.8,
+          35.7,
+          39.7,
+          43.7,
+          47.6
+        ]
+      },
+      {
+        "name": "Ngo Thi Phuong Vi",
+        "forecasts": [
+          31.0,
+          34.9,
+          38.8,
+          42.6,
+          46.5
+        ]
+      },
+      {
+        "name": "Nguyen Hieu Minh",
+        "forecasts": [
+          30.5,
+          34.3,
+          38.1,
+          41.9,
+          45.7
+        ]
+      },
+      {
+        "name": "Lu Ha Long",
+        "forecasts": [
+          27.3,
+          30.7,
+          34.1,
+          37.5,
+          40.9
+        ]
+      },
+      {
+        "name": "Le Thi Thuy Lien",
+        "forecasts": [
+          19.8,
+          22.3,
+          24.7,
+          27.2,
+          29.7
+        ]
+      },
+      {
+        "name": "Nguyen Thi Trang Tri",
+        "forecasts": [
+          14.6,
+          16.4,
+          18.3,
+          20.1,
+          21.9
+        ]
+      }
+    ]
+  },
+  "smarthomeViolations": {
+    "total": 3,
+    "augustCount": 0,
+    "period": "Aug 16 - Aug 22"
   }
 }
