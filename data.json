@@ -453,7 +453,7 @@
       "start": "13-Sep-24",
       "resign": "05-Aug-26",
       "days": 691,
-      "reason": "Resigned"
+      "reason": "Further Study"
     },
     {
       "name": "Phạm Công Thắng",
@@ -466,7 +466,7 @@
       "start": "01-Sep-24",
       "resign": "01-Aug-26",
       "days": 699,
-      "reason": "Resigned"
+      "reason": "New Job"
     },
     {
       "name": "Nguyễn Minh Tuấn",
@@ -505,7 +505,7 @@
       "start": "12-May-25",
       "resign": "01-Aug-26",
       "days": 446,
-      "reason": "Resigned"
+      "reason": "Family Reason"
     },
     {
       "name": "Võ Khắc Minh Tân",
@@ -518,7 +518,7 @@
       "start": "01-Sep-18",
       "resign": "16-Aug-26",
       "days": 2906,
-      "reason": "Resigned"
+      "reason": "Family Reason"
     },
     {
       "name": "Nguyễn Quang Lộc",
@@ -531,7 +531,7 @@
       "start": "13-Oct-25",
       "resign": "02-Aug-26",
       "days": 293,
-      "reason": "Resigned"
+      "reason": "Health Reason"
     },
     {
       "name": "Huỳnh Thanh Tiến",
@@ -544,7 +544,7 @@
       "start": "18-Mar-26",
       "resign": "06-Aug-26",
       "days": 141,
-      "reason": "Resigned"
+      "reason": "Family Reason"
     },
     {
       "name": "Chu Hồng Long",
@@ -557,7 +557,7 @@
       "start": "13-Apr-26",
       "resign": "01-Aug-26",
       "days": 110,
-      "reason": "Resigned"
+      "reason": "Health Reason"
     }
   ],
   "turnoverByRM": [
